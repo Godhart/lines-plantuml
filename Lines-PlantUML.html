@@ -148,6 +148,27 @@ a{color:var(--violet)}
 .dark #port{scrollbar-color:#4c5067 transparent}
 @media(max-width:480px){#settings article{padding:12px 15px 20px}.colors{gap:4px 7px;grid-template-columns:1fr 43px 67px}#settings .preference,.colors label{font-size:14px}#settings .row{gap:6px}#settings button{font-size:13px}#tools button{padding:0 6px}nav{gap:2px}}
 
+
+#tools .axis-toggle{display:flex;gap:2px;align-items:center}
+#tools .axis-toggle button{width:34px;padding:0}
+#tools .axis-toggle .on{background:var(--tint);color:var(--violet)}
+#tools .axis-toggle svg{width:19px;height:19px}
+#canvas{container-type:inline-size}
+@container(max-width:500px){
+ #tools{left:10px}#tools .sep{margin:0 2px}
+ #tools button{padding:0 5px}#showInfo{right:10px;width:40px}#showInfo span{display:none}
+ #tools #look{font-size:0;gap:0;width:30px}
+}
+@container(max-width:355px){#tools #groups{font-size:0;gap:2px}#tools #nfold{display:none}}
+.swim-caption{transition:fill .1s}
+.horizontal .message.related .swim-caption{stroke:var(--chain-color);stroke-opacity:.43}
+.horizontal .message.selected .swim-caption{stroke:var(--message-color);stroke-width:1.45;fill:color-mix(in srgb,var(--message-color) 7%,white)}
+.horizontal .message:hover .swim-caption{stroke:#9983e9}
+.horizontal .message .hit{fill-opacity:.09}
+.horizontal .message:hover .hit{fill:#9172db;fill-opacity:.1}
+.horizontal .message.selected .hit{fill:var(--message-color);fill-opacity:.13}
+.horizontal .lane-labels{pointer-events:all}
+.horizontal .fold text{user-select:none}
 </style></head>
 <body>
 <header>
@@ -169,7 +190,7 @@ a{color:var(--violet)}
 </aside>
 <div id="canvas">
 <div id="port" tabindex="0" aria-label="Диаграмма"><div id="paper"></div></div>
-<div class="float" id="tools"><button id="groups" data-i="layers" aria-expanded="false">Группы <span id="nfold"></span><i data-i="down"></i></button><div class="sep"></div><button id="look" data-i="palette" title="Переключить оформление">Линии</button></div>
+<div class="float" id="tools"><button id="groups" data-i="layers" aria-expanded="false">Группы <span id="nfold"></span><i data-i="down"></i></button><div class="sep"></div><div class="axis-toggle"><button id="vert" class="square" data-i="vertical" title="Вертикально"></button><button id="horiz" class="square" data-i="horizontal" title="Горизонтально"></button></div><div class="sep"></div><button id="look"  data-i="palette" title="Переключить оформление">Линии</button></div>
 <div class="float" id="popup" hidden></div>
 <button id="showInfo" class="outline" data-i="panel" title="Показать детали" hidden><span>Детали</span></button>
 <div id="zoom" class="float"><button class="square" id="less" data-i="minus" title="Уменьшить"></button><button id="pct" title="Масштаб 100%">100%</button><button class="square" id="more" data-i="plus" title="Увеличить"></button><div class="sep"></div><button id="fit" class="square" data-i="fit" title="Вписать целиком"></button><button id="width" class="square" data-i="width" title="По ширине"></button></div>
@@ -195,6 +216,15 @@ a{color:var(--violet)}
 </article></dialog>
 <dialog id="guide"><div class="bar">Как работать с диаграммой<button class="square" data-i="x" id="closeHelp" title="Закрыть"></button></div>
 <article><div data-guide="ru">
+<h3>Ориентация диаграммы</h3>
+<p>Две кнопки рядом с «Группы» переключают направление времени. В горизонтальном виде участники расположены по строкам, время идёт слева направо. Имена закрепляются при прокрутке, если занимают меньше половины окна. На широких диаграммах без вертикальной прокрутки колесо листает по горизонтали.</p>
+<pre>@startuml
+'@orientation horizontal
+A -> B : Запрос
+B --> A : Ответ
+@enduml</pre>
+<p>Для обычного вида укажите <code>'@orientation vertical</code> или уберите пометку. Кнопки не изменяют файл. Выбор сохраняется с черновиком, а при открытии файла действует его пометка. Кнопка «По ширине» удобна для обзора всей шкалы времени.</p>
+<p>Горизонтальная раскладка адаптирует SVG. На сложных схемах разметка текста, параллельные события, нестандартные стрелки и расположение примечаний могут отличаться. Вертикальный режим сохраняет исходную компоновку PlantUML.</p>
 <p>Нажмите на стрелку, её подпись или значок комментария. В деталях можно переходить по шагам цепочки и открывать нужную строку в коде. Чтобы снять выделение, нажмите на фон или Esc.</p>
 <h3>Навигация</h3><p>Перетаскивайте фон мышью или пальцем. Колесо прокручивает, Shift с колесом прокручивает по горизонтали, Ctrl с колесом и жест двумя пальцами меняют масштаб. Кнопки внизу вписывают схему целиком или по ширине.</p>
 <h3>Цепочки и комментарии</h3><pre>'@chain buy | Покупка | От запроса до ответа.
@@ -238,7 +268,16 @@ B --> A -- : Ответ</pre>
 <p>В <code>@highlight</code> задайте нужные параметры для диаграммы или укажите идентификатор цепочки перед параметрами. Цвет задаётся как #RRGGBB или off, толщина — от 0.5 до 8. Отключение подсветки в настройках действует на все файлы. Ссылки HTTP и HTTPS в описаниях открываются в новой вкладке.</p>
 <h3>Начальное состояние групп</h3>
 <p>Для сворачивания при открытии задайте <code>'@fold check collapsed | Проверка</code>. При перезагрузке восстанавливается последнее состояние черновика. Повторное открытие файла и команда «Как в коде» применяют исходные настройки.</p>
-</div><div data-guide="en" hidden><p>Click an arrow, label or comment icon to show message details and its chain. Click a step to locate it, or use the line number to open the source. Click the background or press Esc to clear selection.</p>
+</div><div data-guide="en" hidden>
+<h3>Diagram orientation</h3>
+<p>Use the two buttons beside Groups to switch the time axis. Horizontal view lays out participants in rows and reads from left to right. Labels stay pinned when they take up less than half the canvas. On wide diagrams with no vertical overflow the wheel scrolls through time.</p>
+<pre>@startuml
+'@orientation horizontal
+A -> B : Request
+B --> A : Response
+@enduml</pre>
+<p>Use <code>'@orientation vertical</code> or omit the directive for the standard view. The buttons save your choice with the draft without changing its text. Reopening the file uses its directive. Use Fit width to see the entire timeline.</p>
+<p>Horizontal mode adapts the SVG. Text formatting, parallel events, unusual arrows and notes may differ on complex diagrams. Vertical mode retains the original PlantUML layout.</p><p>Click an arrow, label or comment icon to show message details and its chain. Click a step to locate it, or use the line number to open the source. Click the background or press Esc to clear selection.</p>
 <h3>Navigation</h3>
 <p>Drag to pan. Scroll with the wheel, use Shift to scroll sideways, and use Ctrl with the wheel or pinch to zoom. The bottom controls fit the whole diagram or its width.</p>
 <h3>Chains and comments</h3>
@@ -11814,6 +11853,8 @@ globalThis.drawPlant=D;
 const EXAMPLE="@startuml\nhide footbox\n\n'@icon C user\n'@icon S store\n'@icon W 📦\n'@icon B bank\n'@lifeline B 16 1.5\nparticipant \"Клиент\" as C\nparticipant \"Магазин\" as S\nparticipant \"Склад\" as W\nparticipant \"Банк\" as B\n\n'@chain stock | Резервирование | Магазин проверяет остатки и резервирует нужное количество товара до оплаты.\n'@chain pay | Оплата заказа | Магазин принимает запрос клиента, проводит платёж через банк и отправляет подтверждение.\n\n'@msg stock | Клиент передаёт список товаров и адрес доставки.\nC -> S : Оформить заказ\n||14||\n'@fold reserve | Резервирование\n'@msg stock\nS -> W : Запросить резерв\n'@msg stock | Склад возвращает номер резерва и время его действия.\nW --> S : Резерв создан\n'@compact\n'| @msg stock\n'| S <-> W : Резерв товара\n'@endfold\n\n||16||\n'@fold payment | Оплата\n'@msg pay\nC -> S : Оплатить заказ\n'@msg pay | Магазин передаёт в банк сумму, валюту и номер заказа. [Идемпотентность](https://developer.mozilla.org/ru/docs/Glossary/Idempotent) защищает от двойного списания.\nS -> B ++ : Создать платёж\n'@msg pay | В ответе банка есть идентификатор транзакции. Магазин сохраняет его вместе с заказом.\nB --> S -- : Платёж подтверждён\n'@compact\n'| @msg pay | Покупатель запускает оплату, банк подтверждает списание.\n'| C -> B : Оплата заказа\n'@endfold\n||8||\n'@msg pay | Клиент получает электронный чек и ссылку для отслеживания заказа.\nS --> C : Отправить чек\n@enduml\n", SKIN=["skinparam shadowing false", "skinparam backgroundColor transparent", "skinparam defaultFontName Arial", "skinparam defaultFontColor #253047", "skinparam sequence {", "  ArrowColor #65718A", "  ArrowFontColor #35415B", "  ArrowFontSize 15", "  ParticipantFontSize 16", "  ParticipantFontStyle bold", "  ParticipantBorderColor #CFD5E5", "  ParticipantBackgroundColor #FFFFFF", "  ParticipantFontColor #253047", "  LifeLineBorderColor #A6AFC5", "  GroupBorderColor #BBC3D8", "  GroupHeaderFontColor #495776", "  GroupHeaderBackgroundColor #EEF1F8", "  MessageAlign center", "  MessagePadding 10", "}", "skinparam sequenceMessageAlign center", "skinparam responseMessageBelowArrow false", "skinparam roundcorner 12", "<style>", "sequenceDiagram {", " participant {", "   Padding 15 36", "   Margin 0 29", " }", " groupHeader {", "   Padding 5", " }", "}", "</style>"], KEY='lines.plantuml.v1', DEMO='Заказ.puml';
 const $=id=>document.getElementById(id);
 const src=$('source'), port=$('port'), paper=$('paper'), dataIcons={
+vertical:'M5 4v16M12 4v16M19 4v16M3 4h4m3 0h4m3 0h4M5 10h7m0 6h7',
+horizontal:'M4 5h16M4 12h16M4 19h16M4 3v4m0 3v4m0 3v4M10 5v7m6 0v7',
 sliders:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
 file:'M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4',
 code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
@@ -11956,13 +11997,14 @@ function participantIcon(k,x,y,ink){
 
 function toast(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2500)}
 function persist(){
- try{localStorage.setItem(KEY,JSON.stringify({name:filename,text:src.value,folded:[...folded],expanded:[...expanded],modern,selected}));stored=true}catch{stored=false}
+ try{localStorage.setItem(KEY,JSON.stringify({name:filename,text:src.value,folded:[...folded],expanded:[...expanded],modern,selected,orientationChoice,orientationSource}));stored=true}catch{stored=false}
  $('status').innerHTML=icon(stored?'check':'help')+'<span>'+(stored?tr('Сохранено','Saved'):tr('Нет автосохранения','Not saved'))+'</span>';
  $('status').title=$('saveState').textContent=stored?tr('Сохранено в браузере','Saved locally'):tr('Сохраните файл вручную','Save a copy manually');
  $('status').style.color=stored?'':'#ba4526';$('status').classList.toggle('warn',!stored);
 }
 function parse(text,collapsed,style,opened=new Set){
  const life=new Map,highlighting=new Map;
+ let orientation=null;
  const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/),lines=[],map=[],chains=new Map,icons=new Map,groups=[],stack=[],seen=new Set;
  let pending=null,last=null,inside=false,finished=false,comment=false;
  const explicit=rows.some(s=>/^\s*@startuml\b/i.test(s));
@@ -12008,6 +12050,12 @@ function parse(text,collapsed,style,opened=new Set){
   if(!show)return;
   if(d){
    let tag=d[1],v=(d[2]||'').trim(),[id,...fields]=v.split('|').map(x=>x.trim());
+   if(tag==='orientation'){
+    let value=v.toLowerCase();
+    if(value==='swimlane'||value==='swim-lane')value='horizontal';
+    if(value!=='vertical'&&value!=='horizontal')fail(i,'@orientation horizontal / vertical');
+    orientation=value;return
+   }
    if(tag==='chain'){
     if(!id||id==='-')fail(i,tr('Укажите идентификатор цепочки.','Provide a chain ID.'));
     last={title:fields.shift()||id,body:fields.join(' | ')};chains.set(id,last);return
@@ -12049,7 +12097,7 @@ function parse(text,collapsed,style,opened=new Set){
  if(stack.length)fail(stack.at(-1).row,tr('Не хватает @endfold.','Missing @endfold.'));
  if(explicit&&!finished)fail(rows.length-1,tr('Добавьте @enduml.','Add @enduml.'));
  put('@enduml',rows.length-1);
- return {lines,map,rows,chains,groups,icons,life,highlighting}
+ return {lines,map,rows,chains,groups,icons,life,highlighting,orientation}
 }
 function svgEl(tag,attrs={},text){
  let el=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -12235,6 +12283,324 @@ function select(it,open=false){
 function plural(n,a,b,c){
  if(prefs.lang==='en'){const word={'участник':'participant','сообщение':'message','строка':'line'}[a];return n+' '+word+(n===1?'':'s')}
  return n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)}
+// Lay out the rendered sequence in time columns, retaining the original event
+// groups (and hence their selection, keyboard actions and source mapping).
+function swimLayout(svg,m,result){
+ const num=(e,key)=>Number(e.getAttribute(key)), uid=e=>e.getAttribute('data-entity-uid');
+ const ns=(parent,tag,attrs={},text)=>{const el=svgEl(tag,attrs,text);parent.append(el);return el};
+ const group=(p,c)=>ns(p,'g',{class:c});
+ const box=e=>e.getBBox(),midX=b=>b.x+b.width/2,midY=b=>b.y+b.height/2;
+ const move=(g,x,y)=>g.setAttribute('transform','translate('+x+' '+y+')');
+ const content=svg.querySelector(':scope > g');
+ if(!content)throw Error('SVG');
+ const direct=[...content.children],heads=[...svg.querySelectorAll('g.participant-head')];
+ const lanes=[...svg.querySelectorAll('g.participant-lifeline')].map(g=>{
+  const id=uid(g),head=heads.find(h=>uid(h)===id&&h.childElementCount),guide=g.querySelector('line');
+  if(!head)return null;
+  let b=box(head),ox=guide?num(guide,'x1'):midX(b);
+  const bars=[];
+  for(let n=g.nextElementSibling;n?.localName==='g'&&!n.hasAttribute('class');n=n.nextElementSibling){
+   const bar=n.querySelector(':scope > rect');
+   if(bar&&n.querySelector('title')&&(bar.classList.contains('activation')||num(bar,'width')===10))bars.push(bar)
+  }
+  const created=/^\s*create\b/i.test(m.lines[num(head,'data-source-line')]||'');
+  const cross=direct.find(e=>e.localName==='line'&&Math.abs(midX(box(e))-ox)<1&&Math.abs(box(e).width-18)<1&&Math.abs(box(e).height-18)<1);
+  return {id,g,head,guide,ox,b,bars,created,death:cross?midY(box(cross)):null}
+ }).filter(Boolean).sort((a,b)=>a.ox-b.ox);
+ if(!lanes.length)throw Error('No lanes');
+ const nearest=x=>lanes.reduce((a,b)=>Math.abs(a.ox-x)<=Math.abs(b.ox-x)?a:b);
+ const ink='#424d68',guideColor='#a9b5ce',border='#c8cfe1';
+ const ctx=document.createElement('canvas').getContext('2d');
+ function measure(t,size=14,bold=false){ctx.font=(bold?'600 ':'')+size+'px Arial, sans-serif';return ctx.measureText(t).width}
+ function wrap(t,limit=126,size=14){
+  const out=[];
+  for(let line of t.split('\n')){
+   let run='';
+   for(const word of line.trim().split(/\s+/)){
+    const next=run?run+' '+word:word;
+    if(measure(next,size)<=limit){run=next;continue}
+    if(run)out.push(run);run='';
+    for(const c of Array.from(word)){if(run&&measure(run+c,size)>limit){out.push(run);run=''}run+=c}
+   }
+   if(run)out.push(run)
+  }
+  return out
+ }
+ function linesOf(texts){
+  const lines=[];
+  for(const t of texts){
+   const y=num(t,'y'),prev=lines.at(-1),v=t.textContent;
+   if(prev&&Math.abs(prev.y-y)<3){prev.v+=((/\s$/.test(prev.v)||/^\s/.test(v))?'':' ')+v}
+   else lines.push({y,v})
+  }
+  return lines.map(a=>a.v.trim()).join('\n')
+ }
+ const columns=[],frames=[],taken=new Set,notes=[],titles=[],boxes=[],events=[];
+ let left=Math.max(130,...lanes.map(l=>l.b.width+26)),gap=128;
+ for(const lane of lanes)gap=Math.max(gap,lane.b.height+42);
+ const rowRange=(b)=>{
+  const indices=lanes.flatMap((l,i)=>l.ox>=b.x-2&&l.ox<=b.x+b.width+2?[i]:[]);
+  if(!indices.length)indices.push(lanes.indexOf(nearest(midX(b))));
+  return [indices[0],indices.at(-1)]
+ };
+ // Frames are emitted twice by the SVG engine, once for the background
+ // and again beside the tab. Only the latter describes the visible header.
+ for(const e of direct){
+  if(e.matches('.title,.header,.footer,.caption,.legend')){titles.push({e,b:box(e)});continue}
+  if(e.localName!=='rect')continue;
+  const b=box(e),n=e.nextElementSibling,p=e.previousElementSibling;
+  const fold=n?.matches('.fold');
+  if(fold||p?.localName==='path'&&n?.localName==='text'&&Math.abs(box(p).y-b.y)<3&&b.height>=24){
+   const label=fold?n.querySelector('text').textContent:n.textContent;
+   const f={b,start:b.y,end:b.y+b.height,btn:fold?n:null,title:label,range:rowRange(b)};
+   taken.add(n);
+   if(!fold){
+    let sub=n.nextElementSibling;
+    while(sub?.localName==='text'&&box(sub).y<b.y+19){f.title+=' '+sub.textContent;taken.add(sub);sub=sub.nextElementSibling}
+   }
+   f.need=measure(f.title,13,true)+(fold?49:29);frames.push(f);
+   continue
+  }
+  if(n?.localName==='text'&&b.height>50&&b.y<Math.min(...lanes.map(l=>l.b.y))&&box(n).y<=b.y+22){
+   boxes.push({range:rowRange(b),label:n.textContent,fill:e.getAttribute('fill')});taken.add(n)
+  }
+ }
+ for(const it of result.items){
+  const g=it.g,strokes=[...g.querySelectorAll('line,polygon,polyline,ellipse,circle,path')].filter(e=>!e.closest('.comment')&&!(e.localName==='circle'&&e.nextElementSibling?.matches('.comment')));
+  const lines=strokes.filter(l=>l.localName==='line'&&Math.abs(num(l,'x1')-num(l,'x2'))>=12);
+  const shaft=lines.sort((a,b)=>box(b).width-box(a).width)[0]||strokes.find(s=>s.localName==='line');
+  const sb=shaft?box(shaft):box(g);
+  const oy=midY(sb),min=sb.x,max=sb.x+sb.width;
+  let a=nearest(min),b=nearest(max);const id1=g.getAttribute('data-entity-1'),id2=g.getAttribute('data-entity-2');
+  const self=id1===id2&&lines.length>=2&&lines.some(l=>Math.abs(midY(box(l))-oy)>6);
+  const outside=id1===id2&&!self;
+  const isLeft=outside&&Math.abs(min-a.ox)>Math.abs(max-b.ox);
+  const own=lanes.find(l=>l.id===id1)||a;
+  const other=lanes.find(l=>l.id===id2)||b;
+  if(!outside&&!self&&own&&other){[a,b]=own.ox<other.ox?[own,other]:[other,own]}
+  if(outside){
+   const head=g.querySelector('polygon'),tip=head?head.getAttribute('points').split(/\s+/)[1]?.split(',').map(Number)[0]:null;
+   const incoming=tip!=null?Math.abs(tip-own.ox)<sb.width/2:/^\s*\[/.test(m.lines[num(g,'data-source-line')]||'');
+   if(incoming)it.from=tr('Извне','Outside');else it.to=tr('Вовне','Outside');
+   g.setAttribute('aria-label',it.from+' → '+it.to+' · '+it.label)
+  }
+  const lo=outside?(isLeft?-1:lanes.indexOf(own)):self?lanes.indexOf(own):lanes.indexOf(a);
+  const hi=outside?(isLeft?lanes.indexOf(own):lanes.length):self?lo:lanes.indexOf(b);
+  const parts=[...g.querySelectorAll('text')],label=linesOf(parts);
+  const rows=wrap(label,100);
+  const captionW=Math.ceil(Math.max(0,...rows.map(v=>measure(v))))+(it.body?20:0)+14;
+  const captionH=rows.length?rows.length*17+10:it.body?22:0;
+  gap=Math.max(gap,captionH+(self?87:74));
+  const col={it,g,strokes,lines,shaft,sb,a,b,own,oy,lo,hi,self,outside,isLeft,rows,captionW,captionH,color:parts[0]?.getAttribute('fill')||ink,width:Math.max(78,captionW+16)};
+  if(other.created&&!other.birth){other.birth=col;col.birth=other}
+  if(self){
+   col.loopEnd=Math.max(...lines.map(l=>midY(box(l))));
+   col.drop=Math.max(42,sb.x+sb.width-own.ox);
+   gap=Math.max(gap,col.drop+captionH+52)
+  }
+  columns.push(col);events.push(col)
+ }
+ // Notes, branch labels and section dividers appear as free text in SVG.
+ for(let i=0;i<direct.length;i++){
+  const t=direct[i];if(t.localName!=='text'||taken.has(t))continue;
+  const tb=box(t),prev=t.previousElementSibling,p2=prev?.previousElementSibling;
+  let type='note',shape=null;
+  if(prev?.localName==='line'&&prev.hasAttribute('stroke-dasharray'))type='branch';
+  if(prev?.localName==='rect'&&p2?.localName==='line')type='divider';
+  else if(prev?.localName==='path'&&p2?.localName==='rect'&&t.textContent.toLowerCase()==='ref'){shape=p2;type='ref'}
+  else if(prev?.localName==='path')shape=p2?.localName==='path'&&box(p2).height>box(prev).height?p2:prev;
+  else if(prev?.localName==='rect')shape=prev;
+  const bb=shape?box(shape):tb,ts=[t];
+  while(direct[i+1]?.localName==='text'&&!taken.has(direct[i+1])&&box(direct[i+1]).y<=(shape?bb.y+bb.height:tb.y+tb.height-2)){ts.push(direct[++i])}
+  const text=linesOf(ts);if(!text.trim())continue;
+  const rows=wrap(text,154,13),w=Math.ceil(Math.max(0,...rows.map(a=>measure(a,13))))+24;
+  const col={type,oy:midY(bb),width:Math.max(w+14,60),rows,range:rowRange(bb),w,h:rows.length*16+15,fill:shape?.getAttribute('fill')};
+  if(type==='branch')col.range=rowRange(box(prev));
+  if(type==='note'||type==='ref')gap=Math.max(gap,col.h+40);
+  columns.push(col);notes.push(col)
+ }
+ // Allocate time in event order, reserving room for nested frame titles.
+ // Events sharing a Teoz timestamp can share one column when their lanes are disjoint.
+ const slots=[];
+ for(const col of columns.slice().sort((a,b)=>a.oy-b.oy)){
+  const prev=slots.at(-1);
+  if(col.it&&prev?.it&&Math.abs(col.oy-prev.oy)<.25&&prev.members.every(h=>col.hi+(col.self?1:0)<h.lo||col.lo>h.hi+(h.self?1:0))){
+   prev.members.push(col);prev.width=Math.max(prev.width,col.width)
+  }else slots.push({it:col.it,oy:col.oy,members:[col],width:col.width})
+ }
+ const ordered=frames.flatMap(f=>[{oy:f.start,begin:f},{oy:f.end,finish:f}]).concat(slots).sort((a,b)=>a.oy-b.oy);
+ let at=left+12,stack=[],depth=0;
+ for(const c of ordered){
+  if(c.begin){
+   const f=c.begin;f.x=at;f.depth=stack.length;depth=Math.max(depth,f.depth+1);
+   stack.push(f);at+=10
+  }else if(c.finish){
+   const f=c.finish;stack=stack.filter(v=>v!==f);at=Math.max(at+10,f.x+f.need);f.right=at;at+=9
+  }else{
+   for(const el of c.members){el.x=at+c.width/2;el.depth=stack.length;el.frame=stack.at(-1)}
+   at+=c.width
+  }
+ }
+ const titleH=titles.reduce((v,t)=>v+t.b.height+7,0);
+ const start=titleH+37,margin=Math.max(68,depth*29+23,events.some(e=>e.lo<0)?gap:0);
+ let width=Math.max(at+18,left+202,...titles.map(t=>t.b.width+30));
+ const outsideBottom=events.some(c=>c.hi>=lanes.length);
+ const lastSelf=events.some(c=>c.self&&c.lo===lanes.length-1);
+ lanes.forEach((lane,i)=>lane.y=start+margin+i*gap);
+ const height=lanes.at(-1).y+(outsideBottom||lastSelf?gap:Math.max(68,lanes.at(-1).b.height/2+20))+10;
+ const row=i=>i<0?lanes[0].y-gap+8:i>=lanes.length?lanes.at(-1).y+gap-10:lanes[i].y;
+ const knots=columns.map(c=>({oy:c.oy,x:c.x-(c.self?14:0)})).concat(events.filter(c=>c.self).map(c=>({oy:c.loopEnd,x:c.x+14}))).sort((a,b)=>a.oy-b.oy);
+ const timeAt=y=>{
+  if(!knots.length)return left;
+  let lo=0,hi=knots.length;
+  while(lo<hi){const k=(lo+hi)>>1;if(knots[k].oy<y)lo=k+1;else hi=k}
+  const q=knots[lo],p=knots[lo-1];
+  if(q&&Math.abs(q.oy-y)<.6)return q.x;
+  if(!p)return left+3;
+  if(!q)return width-12;
+  return p.x+(q.x-p.x)*(y-p.oy)/(q.oy-p.oy)
+ };
+ const layout=svgEl('g',{class:'swim'}),background=group(layout,'lane-bg'),grid=group(layout,'lane-grid'),marks=group(layout,'lane-marks'),arrows=group(layout,'lane-events'),labels=group(layout,'lane-labels');
+ const textAt=(p,x,y,t,attrs={})=>ns(p,'text',{x,y,fill:ink,'text-anchor':'middle','font-family':'Arial, sans-serif','font-size':14,...attrs},t);
+ const line=(p,x1,y1,x2,y2,attrs={})=>ns(p,'line',{x1,y1,x2,y2,stroke:guideColor,'stroke-width':1.25,...attrs});
+ const rect=(p,x,y,w,h,attrs={})=>ns(p,'rect',{x,y,width:Math.max(0,w),height:Math.max(0,h),rx:8,fill:'#fff',...attrs});
+ let ty=4;
+ for(const t of titles){const clone=t.e.cloneNode(true);move(clone,width/2-midX(t.b),ty-t.b.y);layout.append(clone);ty+=t.b.height+7}
+ for(const [i,lane] of lanes.entries()){
+  rect(background,4,lane.y-gap*.41,width-8,gap*.82,{fill:i%2?'#f0f3fb':'#ffffff','fill-opacity':.76,rx:13});
+ }
+ for(const b of boxes){
+  const [a,z]=b.range;
+  rect(background,4,row(a)-gap*.42,width-9,row(z)-row(a)+gap*.84,{fill:b.fill||'#dde4fc','fill-opacity':.23,stroke:border,rx:12});
+  textAt(labels,16,row(a)-gap*.32,b.label,{'font-weight':'bold','font-size':12,'text-anchor':'start'})
+ }
+ const axis=titleH+17;
+ line(grid,left,axis,width-11,axis,{stroke:'#a4abc2'});
+ ns(grid,'path',{d:'M'+(width-18)+' '+(axis-4)+'l7 4-7 4',stroke:'#818ca9',fill:'none','stroke-width':1.6});
+ textAt(labels,left/2,axis+4,tr('Время','Time'),{'font-size':13,'font-weight':600,fill:'#6c7693'});
+ for(const f of frames){
+  const [i,j]=f.range;
+  const y=row(i)-23-(depth-f.depth)*28,bt=row(j)+26+(depth-f.depth-1)*8;
+  f.top=y;f.bottom=bt;
+  for(const c of events)if(c.self&&c.lo===j&&c.oy>f.start&&c.oy<f.end)f.bottom=Math.max(f.bottom,row(j)+c.drop+c.captionH+18+(depth-f.depth-1)*9);
+  rect(background,f.x,y,f.right-f.x,f.bottom-y,{fill:'#e5e9fb','fill-opacity':.17,stroke:'#bfc7db','stroke-width':1.3,rx:10});
+  if(f.btn){
+   const r=f.btn.querySelector('rect'),b=box(r);r.setAttribute('width',f.need-6);
+   move(f.btn,f.x-b.x,y-b.y);marks.append(f.btn)
+  }else{
+   rect(marks,f.x,y,f.need-6,24,{fill:'#eaeefa',stroke:border});
+   textAt(marks,f.x+11,y+16,f.title,{'text-anchor':'start','font-weight':'600','font-size':13})
+  }
+ }
+ for(const l of lanes){
+  const guide=l.guide;
+  const yy=l.y;
+  const born=l.birth?.x??(left-7),death=l.death===null?width-9:Math.min(width-10,timeAt(l.death)+12);
+  if(l.birth)ns(grid,'circle',{cx:born,cy:yy,r:4.7,fill:'#fff',stroke:'#697493','stroke-width':1.6});
+  if(l.death!==null){
+   line(grid,death-6,yy-6,death+6,yy+6,{stroke:ink,'stroke-width':2});
+   line(grid,death-6,yy+6,death+6,yy-6,{stroke:ink,'stroke-width':2})
+  }
+  line(grid,born,yy,death,yy,{stroke:guide?.getAttribute('stroke')||guideColor,'stroke-width':guide?.getAttribute('stroke-width')||1.25,'stroke-dasharray':guide?.getAttribute('stroke-dasharray')||'5 6'});
+  for(const r of l.bars){
+   const b=box(r),x=timeAt(b.y),end=timeAt(b.y+b.height);
+   rect(grid,x,yy+b.x-l.ox,Math.max(5,end-x),b.width,{fill:r.getAttribute('fill')||'#fff',stroke:r.getAttribute('stroke')||ink,'stroke-width':r.getAttribute('stroke-width')||1,rx:1})
+  }
+  const head=l.head;
+  move(head,left/2-midX(l.b),yy-midY(l.b));labels.append(head)
+ }
+ for(const c of notes){
+  const {x,type,rows,w,h}=c;
+  let [i,j]=c.range,cy=(row(i)+row(j))/2;
+  if(type==='divider'||type==='branch'){
+   const t=type==='divider'?start:c.frame?.top??(row(i)-38),b=type==='divider'?height-13:c.frame?.bottom??(row(j)+28);
+   line(grid,x,t+6,x,b,{stroke:'#9ba7c0','stroke-dasharray':type==='branch'?'4 4':'none','stroke-width':type==='branch'?1.5:2.5});
+   cy=t+15+h/2;
+  }
+  const fill=type==='note'&&c.fill&&c.fill!=='#00000000'?c.fill:type==='note'?'#fffae2':'#eef1fb';
+  rect(marks,x-w/2,cy-h/2,w,h,{fill,stroke:type==='note'?'#e1d9af':border,rx:6});
+  rows.forEach((r,j)=>textAt(marks,x,cy-h/2+19+j*16,r,{'font-size':13}))
+ }
+ for(const c of events){
+  const {g,it,x,lo,hi,oy,self,outside,isLeft,sb,captionW:cw,captionH:ch}=c;
+  ns(grid,'circle',{cx:x,cy:axis,r:3.3,fill:'#909cba',stroke:'#fff','stroke-width':1});
+  const bend=c.loopEnd-oy;
+  const headEnd=c.birth&&g.querySelector('polygon')?.getAttribute('points').split(/\s+/)[1]?.split(',').map(Number)[0];
+  const mapPoint=(ox,sy)=>{
+   if(self){
+    const fromX=c.own.ox;
+    const dy=ox-fromX;
+    return [x+(sy-oy)*(bend>0?28/bend:1)-14,c.own.y+dy]
+   }
+   let first=Math.abs(ox-sb.x)<Math.abs(ox-sb.x-sb.width);
+   const ref=first?c.a:c.b;
+   let y=row(first?lo:hi)+ox-ref.ox;
+   if(c.birth===ref&&Number.isFinite(headEnd))y=ref.y+ox-headEnd+(first?5:-5);
+   if(outside&&first===isLeft)y=row(first?lo:hi)+ox-(first?sb.x:sb.x+sb.width);
+   return [x+sy-oy,y]
+  };
+  const pathNodes=[];
+  for(const s of c.strokes){
+   const shape=s.cloneNode(true);
+   if(s.localName==='line'){
+    const [x1,y1]=mapPoint(num(s,'x1'),num(s,'y1')),[x2,y2]=mapPoint(num(s,'x2'),num(s,'y2'));
+    for(const [k,v] of Object.entries({x1,y1,x2,y2}))shape.setAttribute(k,v)
+   }else{
+    const b=box(s),pt=mapPoint(midX(b),midY(b));
+    shape.setAttribute('transform','matrix(0 1 1 0 '+(pt[0]-midY(b))+' '+(pt[1]-midX(b))+')')
+   }
+   pathNodes.push(shape)
+  }
+  g.replaceChildren();arrows.append(g);
+  const upper=row(lo),bottom=self?upper+gap*.68:row(hi);
+  const cy=self?upper+c.drop+ch/2+8:(row(lo)+row(lo+1))/2;
+  const yTop=Math.min(upper,cy-ch/2-3),yEnd=Math.max(bottom,cy+ch/2+3);
+  const w=Math.min(c.width-3,Math.max(37,cw+6));
+  rect(g,x-w/2,yTop,w,yEnd-yTop,{class:'hit','pointer-events':'all',rx:9});
+  if(pathNodes.length)g.append(...pathNodes);
+  else line(g,x,upper,x,bottom);
+  if(ch){
+   rect(g,x-cw/2,cy-ch/2,cw,ch,{class:'swim-caption',fill:'#ffffff',stroke:'#e0e5f1','stroke-width':.85,rx:7});
+   c.rows.forEach((r,j)=>textAt(g,x-(it.body?9:0),cy+5+(j-(c.rows.length-1)/2)*17,r,{fill:c.color}));
+   if(it.body)g.append(smallIcon('chat',x+cw/2-22,cy-8,16,'#7355d0','comment'))
+  }
+  ns(g,'title',{},[it.from+' → '+it.to,it.label,it.body].filter(Boolean).join('\n'))
+ }
+ const mask=rect(labels,0,titleH,left,height-titleH,{fill:'#f8f9fd',rx:7,class:'label-mask',visibility:'hidden'});
+ labels.prepend(mask);
+ const defs=[...svg.children].filter(e=>e.localName==='defs');
+ svg.replaceChildren(...defs,layout);
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('class','horizontal');
+ svg._laneHeader={labels,mask,left};
+ return [width,height]
+}
+
+let orientationChoice=null,orientationSource=null;
+function updateOrientation(){
+ const on=!!model?.horizontal;
+ for(const [id,title,active] of [['vert',tr('Вертикально','Vertical'),!on],['horiz',tr('Горизонтально','Horizontal'),on]]){
+  const btn=$(id);btn.title=title;btn.setAttribute('aria-label',title);
+  btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('on',active)
+ }
+ $('canvas').classList.toggle('landscape',on)
+}
+function changeOrientation(horizontal){
+ if(model?.horizontal===horizontal)return;
+ orientationChoice=horizontal?'horizontal':'vertical';
+ mode='auto';persist();render({orient:true})
+}
+$('vert').onclick=()=>changeOrientation(false);
+$('horiz').onclick=()=>changeOrientation(true);
+function pinHeaders(){
+ const svg=paper.firstElementChild,head=svg?._laneHeader;
+ if(!head)return;
+ const x=Math.max(0,port.getBoundingClientRect().left-svg.getBoundingClientRect().left);
+ const show=x>1&&head.left*zoom<port.clientWidth*.48;
+ head.labels.setAttribute('transform','translate('+(show?x/zoom:0)+' 0)');
+ head.mask.setAttribute('visibility',show?'visible':'hidden')
+}
+port.addEventListener('scroll',pinHeaders,{passive:true});
+
 function render(focus){
  clearTimeout(timer);
  const token=++seq;
@@ -12243,15 +12609,30 @@ function render(focus){
  try{
   if(!src.value.trim()||/^\s*@startuml\s+@enduml\s*$/i.test(src.value)){paper.replaceChildren();$('error').hidden=true;$('counts').replaceChildren();model=null;items=[];updateMenu();select(null);if($('editor').hidden)showEditor(true);return}
   m=parse(src.value,folded,modern,expanded);
+  if(orientationSource!==m.orientation){orientationChoice=null;orientationSource=m.orientation}
+  m.horizontal=(orientationChoice??m.orientation)==='horizontal';
   drawPlant(m.lines,raw=>{
    if(token!==seq)return;
    try{
-    const root=safeSvg(raw,m),vb=root.viewBox.baseVal;
+    let root=safeSvg(raw,m),vb=root.viewBox.baseVal;
     if(!vb.width||!vb.height)throw Error(tr('Пустая диаграмма.','Empty diagram.'));
-    const w=vb.width,h=vb.height;
+    let w=vb.width,h=vb.height;
     root.style.visibility='hidden';paper.append(root);
     let result;
-    try{result=decorate(root,m)}catch(e){root.remove();throw e}
+    try{
+     result=decorate(root,m);
+     if(m.horizontal){
+      try{[w,h]=swimLayout(root,m,result)}
+      catch(e){
+       console.warn('Swimlane',e);root.remove();
+       m.horizontal=false;
+       const fresh=safeSvg(raw,m);fresh.style.visibility='hidden';paper.append(fresh);root=fresh;
+       result=decorate(root,m);
+       toast(tr('Нет разметки дорожек. Показан вертикальный вид.','No lane data. Showing the vertical view.'))
+      }
+     }
+    }catch(e){root.remove();throw e}
+    const rotated=!!model&&model.horizontal!==m.horizontal;
     const old=items.find(i=>i.row===selected);
     items=result.items;model=m;dim=[w,h];
     paper.replaceChildren(root);root.style.visibility='';
@@ -12260,13 +12641,27 @@ function render(focus){
     let current=selected==null?null:items.find(i=>i.row===selected);
     if(!current&&old&&old.id&&old.ancestors.length)current=items.find(i=>i.id===old.id&&i.ancestors.some(k=>old.ancestors.includes(k)));
     if(!current&&focus&&old)current=items.find(i=>i.ancestors.includes(focus.key)&&i.id===old.id)||items.find(i=>i.ancestors.includes(focus.key));
+    if(rotated)mode='auto';
     select(current);size();
-    if(focus?.top!=null){const tag=root.querySelector('[data-fold="'+focus.index+'"]');if(tag)port.scrollTop+=tag.getBoundingClientRect().top-focus.top}
+    if(rotated||focus?.orient){
+     port.scrollTo(0,0);
+     if(current){
+      const a=current.g.getBoundingClientRect(),b=port.getBoundingClientRect();
+      if(a.right>b.right||a.bottom>b.bottom-40)center(current,true)
+     }
+    }
+    if(m.horizontal&&focus?.left!=null){
+     const f=root.querySelector('[data-fold="'+focus.index+'"]');
+     if(f)port.scrollLeft+=f.getBoundingClientRect().left-focus.left
+    }
+    pinHeaders();
+    if(!m.horizontal&&focus?.top!=null){const tag=root.querySelector('[data-fold="'+focus.index+'"]');if(tag)port.scrollTop+=tag.getBoundingClientRect().top-focus.top}
    }catch(e){error(e)}
   },error,{maxSvgSize:0});
  }catch(e){error(e)}
 }
 function updateMenu(){
+ updateOrientation();
  const gs=model?.groups||[];$('nfold').textContent=gs.length;$('groups').disabled=!gs.length;
  $('look').innerHTML=icon('palette')+(modern?tr('Линии','Lines'):'PlantUML');
  const p=$('popup');p.replaceChildren();if(!gs.length)return;
@@ -12282,18 +12677,20 @@ function updateMenu(){
 function popup(on){$('popup').hidden=!on;$('groups').setAttribute('aria-expanded',on)}
 function toggle(f){
  popup(false);const tag=paper.querySelector('[data-fold="'+f.index+'"]');
- const top=tag?.getBoundingClientRect().top;
+ const top=tag?.getBoundingClientRect().top, left=tag?.getBoundingClientRect().left;
  if(f.closed){folded.delete(f.key);expanded.add(f.key)}else{folded.add(f.key);expanded.delete(f.key)}persist();
- render({key:f.key,index:f.index,top:top>60&&top<innerHeight?top:null})
+ render({key:f.key,index:f.index,left:left>0&&left<innerWidth?left:null,top:top>60&&top<innerHeight?top:null})
 }
 function size(){
  const root=paper.firstElementChild;if(!root)return;
  let w=(port.clientWidth-(innerWidth<=720?22:52))/dim[0],h=(port.clientHeight-151)/dim[1];
- if(mode==='auto')zoom=Math.min(1.34,Math.max(w,Math.min(.7,port.clientWidth/850)),Math.max(h,.85));
+ if(mode==='auto'&&model?.horizontal)zoom=Math.min(1.4,Math.max(w,.88),Math.max(h,.78));
+ else if(mode==='auto')zoom=Math.min(1.34,Math.max(w,Math.min(.7,port.clientWidth/850)),Math.max(h,.85));
  if(mode==='fit')zoom=Math.min(w,h,4);
  if(mode==='width')zoom=Math.min(w,4);
  zoom=Math.min(8,Math.max(.005,zoom));
  root.setAttribute('width',dim[0]*zoom);root.setAttribute('height',dim[1]*zoom);
+ pinHeaders();
  $('pct').textContent=+(zoom*100).toFixed(zoom<.1?2:0)+'%';
 }
 function zoomAt(z,x,y){
@@ -12303,13 +12700,17 @@ function zoomAt(z,x,y){
  const ax=(x-r.left)/zoom,ay=(y-r.top)/zoom;
  mode='manual';zoom=z;size();r=root.getBoundingClientRect();port.scrollBy(r.left+ax*zoom-x,r.top+ay*zoom-y)
 }
-function center(v){
+function center(v,instant=false){
  let a=v.g.getBoundingClientRect(),b=port.getBoundingClientRect();
- port.scrollBy({top:a.top+a.height/2-b.top-b.height/2,left:a.left+a.width/2-b.left-b.width/2,behavior:'smooth'})
+ const left=paper.firstElementChild?._laneHeader?.left*zoom||0,offset=left<b.width*.48?left/2:0;
+ port.scrollBy({top:a.top+a.height/2-b.top-b.height/2,left:a.left+a.width/2-b.left-b.width/2-offset,behavior:instant?'instant':'smooth'})
 }
 new ResizeObserver(size).observe(port);
 port.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(zoom*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY)}
+ else if(model?.horizontal&&port.scrollWidth>port.clientWidth+1&&port.scrollHeight<=port.clientHeight+1&&!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+  e.preventDefault();port.scrollLeft+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?port.clientWidth:1)
+ }
 },{passive:false});
 let touches=new Map,pan=null,dragged=false;
 const distance=()=>{const [a,b]=[...touches.values()];return [Math.hypot(a.x-b.x,a.y-b.y),(a.x+b.x)/2,(a.y+b.y)/2]};
@@ -12369,7 +12770,7 @@ function save(){
 function loadText(text,name,edit=false,restore=false){
  filename=name;$('filename').textContent=name;$('filename').title=name;document.title=name+' · '+tr('Линии','Lines');
  src.value=text;src.scrollTop=src.scrollLeft=0;mode='auto';port.scrollTo(0,0);
- if(!restore){folded.clear();expanded.clear();selected=text===EXAMPLE?text.split('\n').findIndex(l=>l.includes('Создать платёж')):null;modern=true}
+ if(!restore){orientationChoice=orientationSource=null;folded.clear();expanded.clear();selected=text===EXAMPLE?text.split('\n').findIndex(l=>l.includes('Создать платёж')):null;modern=true}
  model=null;items=[];paper.replaceChildren();$('counts').replaceChildren();$('error').hidden=true;
  popup(false);updateMenu();showInfo(!small()&&!edit);showEditor(edit);highlight();persist();render()
 }
@@ -12398,6 +12799,8 @@ settingsUI();translate();
 let draft;
 try{draft=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(typeof draft?.text==='string'){
+ orientationSource=draft.orientationSource??null;
+ orientationChoice=['horizontal','vertical'].includes(draft.orientationChoice)?draft.orientationChoice:null;
  expanded=new Set(Array.isArray(draft.expanded)?draft.expanded:[]);
  folded=new Set(Array.isArray(draft.folded)?draft.folded:[]);modern=draft.modern!==false;selected=draft.selected;
  loadText(draft.text,draft.name||DEMO,false,true)
