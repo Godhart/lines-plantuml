@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<title>Линии — PlantUML</title>
+<title>Lines — PlantUML</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#212439;--muted:#656c83;--faint:#e4e6ef;--violet:#6544dc;--tint:#f1eeff;--edge:#dbdfea;--shadow:0 2px 6px #2226430a,0 1px 2px #22264306;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -201,7 +201,7 @@ a{color:var(--violet)}
 <dialog id="settings" aria-labelledby="settingTitle">
 <div class="bar"><span class="row"><i data-i="sliders"></i><span id="settingTitle">Настройки</span></span><button class="square" id="closeSettings" data-i="x" title="Закрыть"></button></div>
 <article>
-<div class="preference"><label for="lang">Язык интерфейса</label><select id="lang"><option value="ru">Русский</option><option value="en">English</option></select></div>
+<div class="preference"><label for="lang">Язык интерфейса</label><select id="lang"><option value="ru">Русский</option><option value="en" selected>English</option></select></div>
 <div class="preference"><label for="theme">Тема</label><select id="theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
 <h3>Панель деталей</h3>
 <label class="preference"><span>Цепочка выше сообщения</span><input type="checkbox" id="first"></label>
@@ -11850,7 +11850,7 @@ globalThis.drawPlant=D;
 </script>
 <script>
 'use strict';
-const EXAMPLE="@startuml\nhide footbox\n\n'@icon C user\n'@icon S store\n'@icon W 📦\n'@icon B bank\n'@lifeline B 16 1.5\nparticipant \"Клиент\" as C\nparticipant \"Магазин\" as S\nparticipant \"Склад\" as W\nparticipant \"Банк\" as B\n\n'@chain stock | Резервирование | Магазин проверяет остатки и резервирует нужное количество товара до оплаты.\n'@chain pay | Оплата заказа | Магазин принимает запрос клиента, проводит платёж через банк и отправляет подтверждение.\n\n'@msg stock | Клиент передаёт список товаров и адрес доставки.\nC -> S : Оформить заказ\n||14||\n'@fold reserve | Резервирование\n'@msg stock\nS -> W : Запросить резерв\n'@msg stock | Склад возвращает номер резерва и время его действия.\nW --> S : Резерв создан\n'@compact\n'| @msg stock\n'| S <-> W : Резерв товара\n'@endfold\n\n||16||\n'@fold payment | Оплата\n'@msg pay\nC -> S : Оплатить заказ\n'@msg pay | Магазин передаёт в банк сумму, валюту и номер заказа. [Идемпотентность](https://developer.mozilla.org/ru/docs/Glossary/Idempotent) защищает от двойного списания.\nS -> B ++ : Создать платёж\n'@msg pay | В ответе банка есть идентификатор транзакции. Магазин сохраняет его вместе с заказом.\nB --> S -- : Платёж подтверждён\n'@compact\n'| @msg pay | Покупатель запускает оплату, банк подтверждает списание.\n'| C -> B : Оплата заказа\n'@endfold\n||8||\n'@msg pay | Клиент получает электронный чек и ссылку для отслеживания заказа.\nS --> C : Отправить чек\n@enduml\n", SKIN=["skinparam shadowing false", "skinparam backgroundColor transparent", "skinparam defaultFontName Arial", "skinparam defaultFontColor #253047", "skinparam sequence {", "  ArrowColor #65718A", "  ArrowFontColor #35415B", "  ArrowFontSize 15", "  ParticipantFontSize 16", "  ParticipantFontStyle bold", "  ParticipantBorderColor #CFD5E5", "  ParticipantBackgroundColor #FFFFFF", "  ParticipantFontColor #253047", "  LifeLineBorderColor #A6AFC5", "  GroupBorderColor #BBC3D8", "  GroupHeaderFontColor #495776", "  GroupHeaderBackgroundColor #EEF1F8", "  MessageAlign center", "  MessagePadding 10", "}", "skinparam sequenceMessageAlign center", "skinparam responseMessageBelowArrow false", "skinparam roundcorner 12", "<style>", "sequenceDiagram {", " participant {", "   Padding 15 36", "   Margin 0 29", " }", " groupHeader {", "   Padding 5", " }", "}", "</style>"], KEY='lines.plantuml.v1', DEMO='Заказ.puml';
+const EXAMPLE="@startuml\nhide footbox\n\n'@icon C user\n'@icon S store\n'@icon W 📦\n'@icon B bank\n'@lifeline B 16 1.5\nparticipant \"Клиент\" as C\nparticipant \"Магазин\" as S\nparticipant \"Склад\" as W\nparticipant \"Банк\" as B\n\n'@chain stock | Резервирование | Магазин проверяет остатки и резервирует нужное количество товара до оплаты.\n'@chain pay | Оплата заказа | Магазин принимает запрос клиента, проводит платёж через банк и отправляет подтверждение.\n\n'@msg stock | Клиент передаёт список товаров и адрес доставки.\nC -> S : Оформить заказ\n||14||\n'@fold reserve | Резервирование\n'@msg stock\nS -> W : Запросить резерв\n'@msg stock | Склад возвращает номер резерва и время его действия.\nW --> S : Резерв создан\n'@compact\n'| @msg stock\n'| S <-> W : Резерв товара\n'@endfold\n\n||16||\n'@fold payment | Оплата\n'@msg pay\nC -> S : Оплатить заказ\n'@msg pay | Магазин передаёт в банк сумму, валюту и номер заказа. [Идемпотентность](https://developer.mozilla.org/ru/docs/Glossary/Idempotent) защищает от двойного списания.\nS -> B ++ : Создать платёж\n'@msg pay | В ответе банка есть идентификатор транзакции. Магазин сохраняет его вместе с заказом.\nB --> S -- : Платёж подтверждён\n'@compact\n'| @msg pay | Покупатель запускает оплату, банк подтверждает списание.\n'| C -> B : Оплата заказа\n'@endfold\n||8||\n'@msg pay | Клиент получает электронный чек и ссылку для отслеживания заказа.\nS --> C : Отправить чек\n@enduml\n", SKIN=["skinparam shadowing false", "skinparam backgroundColor transparent", "skinparam defaultFontName Arial", "skinparam defaultFontColor #253047", "skinparam sequence {", "  ArrowColor #65718A", "  ArrowFontColor #35415B", "  ArrowFontSize 15", "  ParticipantFontSize 16", "  ParticipantFontStyle bold", "  ParticipantBorderColor #CFD5E5", "  ParticipantBackgroundColor #FFFFFF", "  ParticipantFontColor #253047", "  LifeLineBorderColor #A6AFC5", "  GroupBorderColor #BBC3D8", "  GroupHeaderFontColor #495776", "  GroupHeaderBackgroundColor #EEF1F8", "  MessageAlign center", "  MessagePadding 10", "}", "skinparam sequenceMessageAlign center", "skinparam responseMessageBelowArrow false", "skinparam roundcorner 12", "<style>", "sequenceDiagram {", " participant {", "   Padding 15 36", "   Margin 0 29", " }", " groupHeader {", "   Padding 5", " }", "}", "</style>"], KEY='lines.plantuml.v1', DEMO='Order.puml', SAMPLE_EN="@startuml\nhide footbox\n\n'@icon C user\n'@icon S store\n'@icon W 📦\n'@icon B bank\n'@lifeline B 16 1.5\nparticipant \"Customer\" as C\nparticipant \"Store\" as S\nparticipant \"Warehouse\" as W\nparticipant \"Bank\" as B\n\n'@chain stock | Stock reservation | The store checks availability and reserves items until the customer pays.\n'@chain pay | Order payment | The store processes the payment through the bank and sends a receipt to the customer.\n\n'@msg stock | The customer submits the list of items and a delivery address.\nC -> S : Place order\n||14||\n'@fold reserve | Stock reservation\n'@msg stock\nS -> W : Reserve items\n'@msg stock | The warehouse returns a reservation ID and an expiration time.\nW --> S : Items reserved\n'@compact\n'| @msg stock\n'| S <-> W : Reserve stock\n'@endfold\n\n||16||\n'@fold payment | Payment\n'@msg pay\nC -> S : Pay for order\n'@msg pay | The store sends the amount, currency and order ID to the bank. [Idempotency](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) prevents duplicate charges.\nS -> B ++ : Create payment\n'@msg pay | The store saves the transaction ID returned by the bank with the order.\nB --> S -- : Payment confirmed\n'@compact\n'| @msg pay | The customer initiates payment and the bank confirms the charge.\n'| C -> B : Pay for order\n'@endfold\n||8||\n'@msg pay | The customer receives an electronic receipt and an order tracking link.\nS --> C : Send receipt\n@enduml\n";
 const $=id=>document.getElementById(id);
 const src=$('source'), port=$('port'), paper=$('paper'), dataIcons={
 vertical:'M5 4v16M12 4v16M19 4v16M3 4h4m3 0h4m3 0h4M5 10h7m0 6h7',
@@ -11887,7 +11887,7 @@ document.querySelectorAll('[data-i]').forEach(e=>{
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let filename=DEMO,folded=new Set,expanded=new Set,modern=true,model,selected=null,items=[],timer,seq=0,toastTimer,stored=true,zoom=1,mode='auto',dim=[1,1];
 const PREFKEY='lines.preferences.v2';
-const defaults={lang:'ru',theme:'light',first:false,compact:false,chainOn:true,messageOn:true,chainColor:'#7254ca',messageColor:'#6034de',chainWidth:1.8,messageWidth:2.2,sourceMark:true,useOverrides:true};
+const defaults={lang:'en',theme:'light',first:false,compact:false,chainOn:true,messageOn:true,chainColor:'#7254ca',messageColor:'#6034de',chainWidth:1.8,messageWidth:2.2,sourceMark:true,useOverrides:true};
 let prefs={...defaults};
 try{
  const p=JSON.parse(localStorage.getItem(PREFKEY));
@@ -11900,6 +11900,7 @@ try{
  }
 }catch{}
 const tr=(a,b)=>prefs.lang==='en'?b:a;
+const sample=()=>[tr(EXAMPLE,SAMPLE_EN),tr('Заказ.puml',DEMO)];
 const dictionary={
 'Линии':'Lines','Код':'Code','Открыть':'Open','Сохранить':'Save','Редактор PlantUML':'PlantUML editor','Открыть файл (Ctrl+O)':'Open file (Ctrl+O)','Сохранить файл (Ctrl+S)':'Save file (Ctrl+S)','Справка и разметка':'Help and annotations','Новая диаграмма':'New diagram','Скрыть редактор':'Hide editor','Исходный текст PlantUML':'PlantUML source','Диаграмма':'Diagram','Группы':'Groups','Переключить оформление':'Switch diagram style','Показать детали':'Show details','Детали':'Details','Скрыть детали':'Hide details','Уменьшить':'Zoom out','Увеличить':'Zoom in','Масштаб 100%':'Zoom to 100%','Вписать целиком':'Fit diagram','По ширине':'Fit width','Как работать с диаграммой':'Using the viewer','Закрыть':'Close','Загрузить пример':'Load example','Понятно':'Got it','Заменить текущий текст?':'Replace the current source?','Открытие новой диаграммы заменит черновик в браузере.':'Opening a diagram will replace the draft stored in this browser.','Отмена':'Cancel','Сохранить текущий':'Save current file','Заменить':'Replace',
 'Настройки':'Settings','Язык интерфейса':'Interface language','Тема':'Theme','Светлая':'Light','Тёмная':'Dark','Панель деталей':'Details panel','Цепочка выше сообщения':'Show chain above message','Компактный список шагов':'Compact step list','До двух шагов до и после выбранного':'Up to two steps before and after the selection','Подсветка':'Highlighting','Цвет':'Color','Толщина':'Width','Цепочка':'Chain','Сообщение':'Message','Цвет цепочки':'Chain color','Цвет сообщения':'Message color','Толщина цепочки':'Chain width','Толщина сообщения':'Message width','Подсвечивать строки в редакторе':'Highlight lines in the editor','Учитывать цвета и толщину из кода':'Use styles from the source','Пометки @highlight имеют приоритет':'@highlight takes precedence','Сбросить настройки':'Reset settings','Готово':'Done'
@@ -12770,13 +12771,13 @@ function save(){
 function loadText(text,name,edit=false,restore=false){
  filename=name;$('filename').textContent=name;$('filename').title=name;document.title=name+' · '+tr('Линии','Lines');
  src.value=text;src.scrollTop=src.scrollLeft=0;mode='auto';port.scrollTo(0,0);
- if(!restore){orientationChoice=orientationSource=null;folded.clear();expanded.clear();selected=text===EXAMPLE?text.split('\n').findIndex(l=>l.includes('Создать платёж')):null;modern=true}
+ if(!restore){orientationChoice=orientationSource=null;folded.clear();expanded.clear();selected=(text===EXAMPLE||text===SAMPLE_EN)?text.split('\n').findIndex(l=>l.startsWith('S -> B ++')):null;modern=true}
  model=null;items=[];paper.replaceChildren();$('counts').replaceChildren();$('error').hidden=true;
  popup(false);updateMenu();showInfo(!small()&&!edit);showEditor(edit);highlight();persist();render()
 }
 function replace(text,name,edit){
  const go=()=>loadText(text,name,edit);
- if(src.value===EXAMPLE||!src.value.trim()||src.value===text)return go();
+ if(src.value===EXAMPLE||src.value===SAMPLE_EN||!src.value.trim()||src.value===text)return go();
  $('replace').showModal();$('confirm').onclick=()=>{$('replace').close();go()}
 }
 async function fromFile(f){
@@ -12787,7 +12788,7 @@ $('cancel').onclick=()=>$('replace').close();$('backup').onclick=save;
 $('open').onclick=()=>$('file').click();$('file').onchange=e=>{fromFile(e.target.files[0]);e.target.value=''};
 $('save').onclick=save;$('fresh').onclick=()=>replace('@startuml\n\n@enduml\n',tr('Диаграмма.puml','Diagram.puml'),true);
 $('help').onclick=()=>$('guide').showModal();$('ok').onclick=$('closeHelp').onclick=()=>$('guide').close();
-$('example').onclick=()=>{$('guide').close();replace(EXAMPLE,DEMO,false)};
+$('example').onclick=()=>{$('guide').close();replace(...sample(),false)};
 window.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
 window.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();if(!document.querySelector('dialog[open]'))fromFile(e.dataTransfer.files[0])}});
 window.addEventListener('keydown',e=>{
@@ -12804,7 +12805,7 @@ if(typeof draft?.text==='string'){
  expanded=new Set(Array.isArray(draft.expanded)?draft.expanded:[]);
  folded=new Set(Array.isArray(draft.folded)?draft.folded:[]);modern=draft.modern!==false;selected=draft.selected;
  loadText(draft.text,draft.name||DEMO,false,true)
-}else loadText(EXAMPLE,DEMO);
+}else loadText(...sample());
 
 </script>
 </body></html>
