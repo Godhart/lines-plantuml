@@ -104,6 +104,16 @@ a{color:var(--violet)}
 #settings h3{color:var(--violet);font-size:14px;border-top:1px solid var(--faint);padding:13px 0 4px;margin-top:12px}
 #settings select,#settings input:not([type=checkbox]){background:transparent;border:1px solid var(--edge);color:inherit;border-radius:8px;padding:5px 8px;min-height:34px;font:inherit;font-size:14px}
 #settings select{width:128px}
+#settings .spacing{display:grid;grid-template-columns:1.55fr 1fr 68px auto;align-items:center;gap:8px;min-height:44px;font-size:15px}
+#settings .spacing input{min-width:0;width:100%;margin:0;accent-color:var(--violet)}
+#settings .spacing input[type=range]{cursor:pointer;padding:0;border:none}
+#settings .spacing input[type=number]{font-variant-numeric:tabular-nums;text-align:right;padding:4px}
+#settings article{background:inherit;padding-bottom:0}
+#settings article>.row{position:sticky;bottom:0;background:inherit;border-top:1px solid var(--faint);padding:12px 0}
+@media(max-width:440px){
+ #settings .spacing{grid-template-columns:1fr 65px auto;gap:0 6px;margin:6px 0;font-size:14px}
+ #settings .spacing label{grid-column:1/-1}
+}
 #settings input[type=checkbox]{appearance:none;cursor:pointer;margin:0;position:relative;width:35px;height:20px;flex-shrink:0;border-radius:99px;background:#a0a5b6;transition:background .12s}
 #settings input[type=checkbox]:checked{background:#7555e8}
 #settings input[type=checkbox]:before{content:'';position:absolute;top:3px;left:3px;background:#fff;width:14px;height:14px;border-radius:50%;transition:transform .12s}
@@ -203,6 +213,23 @@ a{color:var(--violet)}
 <article>
 <div class="preference"><label for="lang">Язык интерфейса</label><select id="lang"><option value="ru">Русский</option><option value="en" selected>English</option></select></div>
 <div class="preference"><label for="theme">Тема</label><select id="theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+<h3>Горизонтальный вид</h3>
+<div class="spacing">
+ <label for="eventGap" id="eventGapLabel">Интервал событий</label>
+ <input type="range" id="eventGapSlider" aria-labelledby="eventGapLabel">
+ <input type="number" id="eventGap"><small>px</small>
+</div>
+<div class="spacing">
+ <label for="laneGap" id="laneGapLabel">Шаг участников</label>
+ <input type="range" id="laneGapSlider" aria-labelledby="laneGapLabel">
+ <input type="number" id="laneGap"><small>px</small>
+</div>
+<div class="spacing">
+ <label for="labelSize" id="labelSizeLabel">Шрифт подписей связей</label>
+ <input type="range" id="labelSizeSlider" aria-labelledby="labelSizeLabel">
+ <input type="number" id="labelSize"><small>px</small>
+</div>
+<small>Если подписи не помещаются, расстояние между дорожками увеличивается только там, где это нужно.</small>
 <h3>Панель деталей</h3>
 <label class="preference"><span>Цепочка выше сообщения</span><input type="checkbox" id="first"></label>
 <label class="preference"><span>Компактный список шагов<small>До двух шагов до и после выбранного</small></span><input type="checkbox" id="compact"></label>
@@ -224,6 +251,7 @@ A -> B : Запрос
 B --> A : Ответ
 @enduml</pre>
 <p>Для обычного вида укажите <code>'@orientation vertical</code> или уберите пометку. Кнопки не изменяют файл. Выбор сохраняется с черновиком, а при открытии файла действует его пометка. Кнопка «По ширине» удобна для обзора всей шкалы времени.</p>
+<p>В разделе «Настройки → Горизонтальный вид» задайте зазор между столбцами событий, минимальное расстояние между осями соседних дорожек и размер шрифта сообщений. Значения указаны в пикселях при масштабе 100%. Длинные подписи переносятся, а петли и примечания могут увеличить интервал. Настройки сохраняются в этом браузере для всех диаграмм.</p>
 <p>Горизонтальная раскладка адаптирует SVG. На сложных схемах разметка текста, параллельные события, нестандартные стрелки и расположение примечаний могут отличаться. Вертикальный режим сохраняет исходную компоновку PlantUML.</p>
 <p>Нажмите на стрелку, её подпись или значок комментария. В деталях можно переходить по шагам цепочки и открывать нужную строку в коде. Чтобы снять выделение, нажмите на фон или Esc.</p>
 <h3>Навигация</h3><p>Перетаскивайте фон мышью или пальцем. Колесо прокручивает, Shift с колесом прокручивает по горизонтали, Ctrl с колесом и жест двумя пальцами меняют масштаб. Кнопки внизу вписывают схему целиком или по ширине.</p>
@@ -277,6 +305,7 @@ A -> B : Request
 B --> A : Response
 @enduml</pre>
 <p>Use <code>'@orientation vertical</code> or omit the directive for the standard view. The buttons save your choice with the draft without changing its text. Reopening the file uses its directive. Use Fit width to see the entire timeline.</p>
+<p>In Settings → Swimlane, adjust the gap between event columns, the minimum distance between adjacent lane centers and the message label font size. Values are in pixels at 100% zoom. Long labels wrap. Loops and notes may need extra space. The browser remembers these settings across diagrams.</p>
 <p>Horizontal mode adapts the SVG. Text formatting, parallel events, unusual arrows and notes may differ on complex diagrams. Vertical mode retains the original PlantUML layout.</p><p>Click an arrow, label or comment icon to show message details and its chain. Click a step to locate it, or use the line number to open the source. Click the background or press Esc to clear selection.</p>
 <h3>Navigation</h3>
 <p>Drag to pan. Scroll with the wheel, use Shift to scroll sideways, and use Ctrl with the wheel or pinch to zoom. The bottom controls fit the whole diagram or its width.</p>
@@ -11887,13 +11916,18 @@ document.querySelectorAll('[data-i]').forEach(e=>{
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let filename=DEMO,folded=new Set,expanded=new Set,modern=true,model,selected=null,items=[],timer,seq=0,toastTimer,stored=true,zoom=1,mode='auto',dim=[1,1];
 const PREFKEY='lines.preferences.v2';
-const defaults={lang:'en',theme:'light',first:false,compact:false,chainOn:true,messageOn:true,chainColor:'#7254ca',messageColor:'#6034de',chainWidth:1.8,messageWidth:2.2,sourceMark:true,useOverrides:true};
+const swimRanges={eventGap:[2,80],laneGap:[48,240],labelSize:[10,32]};
+const defaults={eventGap:6,laneGap:90,labelSize:16,lang:'en',theme:'light',first:false,compact:false,chainOn:true,messageOn:true,chainColor:'#7254ca',messageColor:'#6034de',chainWidth:1.8,messageWidth:2.2,sourceMark:true,useOverrides:true};
 let prefs={...defaults};
 try{
  const p=JSON.parse(localStorage.getItem(PREFKEY));
  for(const k in defaults){
   const v=p?.[k];
   if(typeof v!==typeof defaults[k])continue;
+  if(swimRanges[k]){
+   const [min,max]=swimRanges[k];
+   if(!Number.isInteger(v)||v<min||v>max)continue
+  }
   if(k.endsWith('Width')&&!(v>=.5&&v<=8)||k.endsWith('Color')&&!/^#[a-f\d]{6}$/i.test(v))continue;
   if(k==='lang'&&!['ru','en'].includes(v)||k==='theme'&&!['light','dark'].includes(v))continue;
   prefs[k]=v
@@ -11902,6 +11936,8 @@ try{
 const tr=(a,b)=>prefs.lang==='en'?b:a;
 const sample=()=>[tr(EXAMPLE,SAMPLE_EN),tr('Заказ.puml',DEMO)];
 const dictionary={
+'Горизонтальный вид':'Swimlane','Интервал событий':'Event gap','Шаг участников':'Lane spacing','Шрифт подписей связей':'Message font size',
+'Если подписи не помещаются, расстояние между дорожками увеличивается только там, где это нужно.':'If labels need more room, only the affected lanes move apart.',
 'Линии':'Lines','Код':'Code','Открыть':'Open','Сохранить':'Save','Редактор PlantUML':'PlantUML editor','Открыть файл (Ctrl+O)':'Open file (Ctrl+O)','Сохранить файл (Ctrl+S)':'Save file (Ctrl+S)','Справка и разметка':'Help and annotations','Новая диаграмма':'New diagram','Скрыть редактор':'Hide editor','Исходный текст PlantUML':'PlantUML source','Диаграмма':'Diagram','Группы':'Groups','Переключить оформление':'Switch diagram style','Показать детали':'Show details','Детали':'Details','Скрыть детали':'Hide details','Уменьшить':'Zoom out','Увеличить':'Zoom in','Масштаб 100%':'Zoom to 100%','Вписать целиком':'Fit diagram','По ширине':'Fit width','Как работать с диаграммой':'Using the viewer','Закрыть':'Close','Загрузить пример':'Load example','Понятно':'Got it','Заменить текущий текст?':'Replace the current source?','Открытие новой диаграммы заменит черновик в браузере.':'Opening a diagram will replace the draft stored in this browser.','Отмена':'Cancel','Сохранить текущий':'Save current file','Заменить':'Replace',
 'Настройки':'Settings','Язык интерфейса':'Interface language','Тема':'Theme','Светлая':'Light','Тёмная':'Dark','Панель деталей':'Details panel','Цепочка выше сообщения':'Show chain above message','Компактный список шагов':'Compact step list','До двух шагов до и после выбранного':'Up to two steps before and after the selection','Подсветка':'Highlighting','Цвет':'Color','Толщина':'Width','Цепочка':'Chain','Сообщение':'Message','Цвет цепочки':'Chain color','Цвет сообщения':'Message color','Толщина цепочки':'Chain width','Толщина сообщения':'Message width','Подсвечивать строки в редакторе':'Highlight lines in the editor','Учитывать цвета и толщину из кода':'Use styles from the source','Пометки @highlight имеют приоритет':'@highlight takes precedence','Сбросить настройки':'Reset settings','Готово':'Done'
 };
@@ -11926,17 +11962,35 @@ function settingsUI(){
  for(const k in defaults){
   const input=$(k);
   if(input.type==='checkbox')input.checked=prefs[k];else if(input!==document.activeElement||input.type!=='number')input.value=prefs[k];
+  if(swimRanges[k])$(k+'Slider').value=prefs[k];
   if(k.endsWith('Width')||k.endsWith('Color'))input.disabled=!prefs[k.slice(0,-5)+'On']
  }
 }
-function updateSettings(langChange=false){
+function updateSettings(langChange=false,layoutChange=false){
  settingsUI();
  try{localStorage.setItem(PREFKEY,JSON.stringify(prefs))}catch{toast(tr('Настройки не сохранены','Settings could not be saved'))}
  if(langChange){translate();highlight();persist();render()}
+ else if(layoutChange&&model?.horizontal)render()
  else select(items.find(v=>v.g.getAttribute('aria-pressed')==='true'))
 }
 for(const k in defaults){
  const input=$(k);
+ if(swimRanges[k]){
+  const slider=$(k+'Slider'),[min,max]=swimRanges[k];
+  for(const field of [input,slider]){
+   field.min=min;field.max=max;field.step=1;
+   field.addEventListener('change',()=>{
+    const n=field.valueAsNumber;
+    const value=Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):prefs[k];
+    input.value=slider.value=value;
+    if(value===prefs[k])return;
+    prefs[k]=value;updateSettings(false,true)
+   })
+  }
+  slider.oninput=()=>input.value=slider.value;
+  input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+  continue
+ }
  input.addEventListener(input.type==='color'?'input':'change',()=>{
   let v=input.type==='checkbox'?input.checked:input.value;
   if(input.type==='number'){v=input.value===''?prefs[k]:Math.min(8,Math.max(.5,Math.round(Number(v)*10)/10));input.value=v}
@@ -12337,8 +12391,18 @@ function swimLayout(svg,m,result){
   return lines.map(a=>a.v.trim()).join('\n')
  }
  const columns=[],frames=[],taken=new Set,notes=[],titles=[],boxes=[],events=[];
- let left=Math.max(130,...lanes.map(l=>l.b.width+26)),gap=128;
- for(const lane of lanes)gap=Math.max(gap,lane.b.height+42);
+ const {eventGap,laneGap,labelSize}=prefs,lineHeight=Math.ceil(labelSize*1.2);
+ const left=Math.max(130,...lanes.map(l=>l.b.width+26));
+ // Index 0 and the last index are the margins for external messages.
+ // Only reserve space in the interval that actually holds the caption.
+ const gaps=Array(lanes.length+1).fill(laneGap);
+ const reserve=(i,h)=>{gaps[i+1]=Math.max(gaps[i+1],h)};
+ const above=i=>gaps[i],below=i=>gaps[i+1];
+ for(const [i,l] of lanes.entries()){
+  l.clearance=Math.max(17,...l.bars.map(r=>Math.abs(midX(box(r))-l.ox)+box(r).width/2+12));
+  if(i)reserve(i-1,Math.ceil((lanes[i-1].b.height+l.b.height)/2)+12)
+ }
+ const columnWidth=w=>Math.max(42,w)+eventGap;
  const rowRange=(b)=>{
   const indices=lanes.flatMap((l,i)=>l.ox>=b.x-2&&l.ox<=b.x+b.width+2?[i]:[]);
   if(!indices.length)indices.push(lanes.indexOf(nearest(midX(b))));
@@ -12388,16 +12452,20 @@ function swimLayout(svg,m,result){
   const lo=outside?(isLeft?-1:lanes.indexOf(own)):self?lanes.indexOf(own):lanes.indexOf(a);
   const hi=outside?(isLeft?lanes.indexOf(own):lanes.length):self?lo:lanes.indexOf(b);
   const parts=[...g.querySelectorAll('text')],label=linesOf(parts);
-  const rows=wrap(label,100);
-  const captionW=Math.ceil(Math.max(0,...rows.map(v=>measure(v))))+(it.body?20:0)+14;
-  const captionH=rows.length?rows.length*17+10:it.body?22:0;
-  gap=Math.max(gap,captionH+(self?87:74));
-  const col={it,g,strokes,lines,shaft,sb,a,b,own,oy,lo,hi,self,outside,isLeft,rows,captionW,captionH,color:parts[0]?.getAttribute('fill')||ink,width:Math.max(78,captionW+16)};
+  // Allow a slightly wider column instead of breaking a word near its end.
+  const limit=Math.max(100,labelSize*6);
+  const longest=label.split(/\s+/).reduce((w,word)=>Math.max(w,measure(word,labelSize)),0);
+  const rows=wrap(label,Math.max(limit,Math.min(longest,limit+labelSize*2)),labelSize);
+  const captionW=Math.ceil(Math.max(0,...rows.map(v=>measure(v,labelSize))))+(it.body?20:0)+14;
+  const captionH=Math.max(rows.length?rows.length*lineHeight+8:0,it.body?22:0);
+  const clearance=Math.max(lanes[lo]?.clearance||0,lanes[lo+1]?.clearance||0);
+  if(!self)reserve(lo,captionH+2*clearance);
+  const col={it,g,strokes,lines,shaft,sb,a,b,own,oy,lo,hi,self,outside,isLeft,rows,captionW,captionH,color:parts[0]?.getAttribute('fill')||ink,width:columnWidth(captionW)};
   if(other.created&&!other.birth){other.birth=col;col.birth=other}
   if(self){
    col.loopEnd=Math.max(...lines.map(l=>midY(box(l))));
    col.drop=Math.max(42,sb.x+sb.width-own.ox);
-   gap=Math.max(gap,col.drop+captionH+52)
+   reserve(lo,col.drop+captionH+10+clearance)
   }
   columns.push(col);events.push(col)
  }
@@ -12415,9 +12483,13 @@ function swimLayout(svg,m,result){
   while(direct[i+1]?.localName==='text'&&!taken.has(direct[i+1])&&box(direct[i+1]).y<=(shape?bb.y+bb.height:tb.y+tb.height-2)){ts.push(direct[++i])}
   const text=linesOf(ts);if(!text.trim())continue;
   const rows=wrap(text,154,13),w=Math.ceil(Math.max(0,...rows.map(a=>measure(a,13))))+24;
-  const col={type,oy:midY(bb),width:Math.max(w+14,60),rows,range:rowRange(bb),w,h:rows.length*16+15,fill:shape?.getAttribute('fill')};
+  const col={type,oy:midY(bb),width:columnWidth(w),rows,range:rowRange(bb),w,h:rows.length*16+15,fill:shape?.getAttribute('fill')};
   if(type==='branch')col.range=rowRange(box(prev));
-  if(type==='note'||type==='ref')gap=Math.max(gap,col.h+40);
+  if(type==='note'||type==='ref'){
+   const [a,z]=col.range;
+   if(a>0)reserve(a-1,col.h+16);
+   if(z<lanes.length-1)reserve(z,col.h+16)
+  }
   columns.push(col);notes.push(col)
  }
  // Allocate time in event order, reserving room for nested frame titles.
@@ -12443,13 +12515,19 @@ function swimLayout(svg,m,result){
   }
  }
  const titleH=titles.reduce((v,t)=>v+t.b.height+7,0);
- const start=titleH+37,margin=Math.max(68,depth*29+23,events.some(e=>e.lo<0)?gap:0);
+ for(const b of boxes){
+  const i=b.range[0];
+  reserve(i-1,Math.ceil((lanes[i].b.height/2+8)/.32))
+ }
+ const start=titleH+37,margin=Math.max(68,depth*29+23,lanes[0].b.height/2+12,
+  above(0)*.42,events.some(e=>e.lo<0)?above(0):0);
  let width=Math.max(at+18,left+202,...titles.map(t=>t.b.width+30));
  const outsideBottom=events.some(c=>c.hi>=lanes.length);
  const lastSelf=events.some(c=>c.self&&c.lo===lanes.length-1);
- lanes.forEach((lane,i)=>lane.y=start+margin+i*gap);
- const height=lanes.at(-1).y+(outsideBottom||lastSelf?gap:Math.max(68,lanes.at(-1).b.height/2+20))+10;
- const row=i=>i<0?lanes[0].y-gap+8:i>=lanes.length?lanes.at(-1).y+gap-10:lanes[i].y;
+ lanes.forEach((lane,i)=>lane.y=i?lanes[i-1].y+above(i):start+margin);
+ const tail=gaps.at(-1);
+ const height=lanes.at(-1).y+Math.max(68,lanes.at(-1).b.height/2+20,tail*(outsideBottom||lastSelf?1:.42))+10;
+ const row=i=>i<0?lanes[0].y-above(0):i>=lanes.length?lanes.at(-1).y+tail:lanes[i].y;
  const knots=columns.map(c=>({oy:c.oy,x:c.x-(c.self?14:0)})).concat(events.filter(c=>c.self).map(c=>({oy:c.loopEnd,x:c.x+14}))).sort((a,b)=>a.oy-b.oy);
  const timeAt=y=>{
   if(!knots.length)return left;
@@ -12468,12 +12546,12 @@ function swimLayout(svg,m,result){
  let ty=4;
  for(const t of titles){const clone=t.e.cloneNode(true);move(clone,width/2-midX(t.b),ty-t.b.y);layout.append(clone);ty+=t.b.height+7}
  for(const [i,lane] of lanes.entries()){
-  rect(background,4,lane.y-gap*.41,width-8,gap*.82,{fill:i%2?'#f0f3fb':'#ffffff','fill-opacity':.76,rx:13});
+  rect(background,4,lane.y-above(i)*.41,width-8,(above(i)+below(i))*.41,{fill:i%2?'#f0f3fb':'#ffffff','fill-opacity':.76,rx:13});
  }
  for(const b of boxes){
   const [a,z]=b.range;
-  rect(background,4,row(a)-gap*.42,width-9,row(z)-row(a)+gap*.84,{fill:b.fill||'#dde4fc','fill-opacity':.23,stroke:border,rx:12});
-  textAt(labels,16,row(a)-gap*.32,b.label,{'font-weight':'bold','font-size':12,'text-anchor':'start'})
+  rect(background,4,row(a)-above(a)*.42,width-9,row(z)-row(a)+(above(a)+below(z))*.42,{fill:b.fill||'#dde4fc','fill-opacity':.23,stroke:border,rx:12});
+  textAt(labels,16,row(a)-above(a)*.32,b.label,{'font-weight':'bold','font-size':12,'text-anchor':'start'})
  }
  const axis=titleH+17;
  line(grid,left,axis,width-11,axis,{stroke:'#a4abc2'});
@@ -12553,7 +12631,7 @@ function swimLayout(svg,m,result){
    pathNodes.push(shape)
   }
   g.replaceChildren();arrows.append(g);
-  const upper=row(lo),bottom=self?upper+gap*.68:row(hi);
+  const upper=row(lo),bottom=self?upper+c.drop:row(hi);
   const cy=self?upper+c.drop+ch/2+8:(row(lo)+row(lo+1))/2;
   const yTop=Math.min(upper,cy-ch/2-3),yEnd=Math.max(bottom,cy+ch/2+3);
   const w=Math.min(c.width-3,Math.max(37,cw+6));
@@ -12562,7 +12640,7 @@ function swimLayout(svg,m,result){
   else line(g,x,upper,x,bottom);
   if(ch){
    rect(g,x-cw/2,cy-ch/2,cw,ch,{class:'swim-caption',fill:'#ffffff',stroke:'#e0e5f1','stroke-width':.85,rx:7});
-   c.rows.forEach((r,j)=>textAt(g,x-(it.body?9:0),cy+5+(j-(c.rows.length-1)/2)*17,r,{fill:c.color}));
+   c.rows.forEach((r,j)=>textAt(g,x-(it.body?9:0),cy+labelSize*.35+(j-(c.rows.length-1)/2)*lineHeight,r,{fill:c.color,'font-size':labelSize}));
    if(it.body)g.append(smallIcon('chat',x+cw/2-22,cy-8,16,'#7355d0','comment'))
   }
   ns(g,'title',{},[it.from+' → '+it.to,it.label,it.body].filter(Boolean).join('\n'))
